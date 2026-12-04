@@ -32,7 +32,7 @@ export default function HowItWorksPage() {
           </details>
         ))}
       </div>
-      <Link href="/kholofelo/find-a-trial" className="mt-8 inline-flex min-h-12 items-center rounded-xl bg-hope px-6 py-3 font-semibold text-white hover:brightness-110">
+      <Link href="/find-a-trial" className="mt-8 inline-flex min-h-12 items-center rounded-xl bg-hope px-6 py-3 font-semibold text-white hover:brightness-110">
         {t.searchCta}
       </Link>
     </div>

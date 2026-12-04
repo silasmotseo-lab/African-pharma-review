@@ -27,6 +27,8 @@ const en = {
     { title: "Check", text: "Read who each trial is looking for, and talk it through with your doctor." },
     { title: "Connect", text: "If a trial may suit you, contact the research team directly to ask if you can take part." },
   ],
+  newsEyebrow: "Latest from our news desk",
+  newsCta: "Read the news →",
   sponsorTitle: "Are you a trial sponsor or research site?",
   sponsorText: "Get in touch so we can find the best solution to your recruitment challenges.",
   sponsorLink: "Contact kholofelo",
@@ -48,11 +50,6 @@ const en = {
   findMap: "Map of trial sites",
   findSoonTitle: "Coming soon",
   findSoonText: "The trial search is being built. Until it's ready, email us and we'll point you in the right direction. Please don't include personal medical details in your email.",
-  contactTitle: "Contact kholofelo",
-  contactText: "Get in touch now so we can find the best solution to your recruitment challenges.",
-  contactLinkedIn: "Follow us on LinkedIn",
-  contactPatients: "Patients: please don't send us personal medical details. We can't give medical advice.",
-  nav: { overview: "Overview", how: "How it works", find: "Find a trial", contact: "Contact" },
 };
 
 export type Dictionary = typeof en;

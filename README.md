@@ -13,16 +13,22 @@ Built with Next.js, TypeScript and Tailwind CSS. Hosted on Vercel.
 | News articles | `src/content/articles.ts` |
 | News topics (categories) | `src/content/categories.ts` |
 | Adverts | `src/content/ads.ts` (images go in `public/ads/`) |
-| kholofelo "How it works" steps | `src/content/howItWorks.ts` |
+| kholofelo wording (all pages) | `src/i18n/kholofelo.ts` |
 
 Search the code for `TODO` to find values that still need the client's real details.
 
 ## Pages
 
-- `/` home: top stories, kholofelo banner, latest news, ad slots
-- `/news`, `/news/category/[topic]`, `/news/[article]`
-- `/about`, `/contact`, `/advertise`, `/privacy`
-- `/kholofelo`, `/kholofelo/how-it-works`, `/kholofelo/find-a-trial` (placeholder until Phase B), `/kholofelo/contact`
+kholofelo (the trial finder) is the front page. African Pharma Review is the news section.
+
+- `/` kholofelo home: search by condition, how it works, latest news headlines
+- `/how-it-works`, `/find-a-trial` (placeholder until Phase B)
+- `/news` African Pharma Review front page, `/news/category/[topic]`, `/news/[article]`, `/news/advertise`
+- `/about`, `/contact`, `/privacy`
+
+Old addresses (`/kholofelo/...`, `/advertise`) redirect to the new ones (see `next.config.ts`).
+
+kholofelo wording lives in `src/i18n/kholofelo.ts`, ready for French and Portuguese.
 
 ## Privacy rule
 

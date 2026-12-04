@@ -9,6 +9,7 @@ export const site = {
   email: "info@africanpharmareview.com",
   // TODO: confirm the email that handles advertising enquiries.
   adsEmail: "info@africanpharmareview.com",
+  // TODO: confirm the final domain (one domain, or kholofelo.com + africanpharmareview.com).
   url: "https://africanpharmareview.com",
 };
 
@@ -20,11 +21,22 @@ export const kholofelo = {
   linkedin: "https://www.linkedin.com/company/trialmatch",
 };
 
+// Main menu. kholofelo (the trial finder) is the front page; African Pharma
+// Review is the news section.
 export const mainNav = [
   { href: "/", label: "Home" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/find-a-trial", label: "Find a trial" },
   { href: "/news", label: "News" },
-  { href: "/kholofelo", label: "Find a trial" },
-  { href: "/advertise", label: "Advertise" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+];
+
+// Menu inside the African Pharma Review news section.
+export const newsNav = [
+  { href: "/news", label: "Front page" },
+  { href: "/news/category/industry", label: "Industry" },
+  { href: "/news/category/regulatory", label: "Regulatory" },
+  { href: "/news/category/clinical-research", label: "Clinical research" },
+  { href: "/news/advertise", label: "Advertise" },
 ];

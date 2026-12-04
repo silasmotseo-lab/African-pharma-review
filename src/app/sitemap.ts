@@ -4,7 +4,7 @@ import { categories } from "@/content/categories";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/news", "/about", "/contact", "/advertise", "/privacy", "/kholofelo", "/kholofelo/how-it-works", "/kholofelo/find-a-trial", "/kholofelo/contact"];
+  const pages = ["", "/how-it-works", "/find-a-trial", "/about", "/contact", "/privacy", "/news", "/news/advertise"];
   return [
     ...pages.map((p) => ({ url: `${site.url}${p}` })),
     ...categories.map((c) => ({ url: `${site.url}/news/category/${c.slug}` })),

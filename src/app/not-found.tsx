@@ -8,7 +8,7 @@ export default function NotFound() {
       <div className="mt-6 flex justify-center gap-4">
         <Link href="/" className="font-semibold text-brand hover:underline">Home</Link>
         <Link href="/news" className="font-semibold text-brand hover:underline">News</Link>
-        <Link href="/kholofelo" className="font-semibold text-brand hover:underline">Find a trial</Link>
+        <Link href="/find-a-trial" className="font-semibold text-brand hover:underline">Find a trial</Link>
       </div>
     </div>
   );

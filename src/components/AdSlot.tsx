@@ -16,7 +16,7 @@ export function AdSlot({ slot, className = "" }: { slot: AdSlotName; className?:
         </a>
       ) : (
         <Link
-          href="/advertise"
+          href="/news/advertise"
           className="flex h-full w-full flex-col items-center justify-center rounded-md border-2 border-dashed border-slate-300 bg-slate-50 p-3 text-center text-slate-500 hover:border-brand hover:text-brand"
         >
           <span className="text-sm font-semibold">Advertise here</span>

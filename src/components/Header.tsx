@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { mainNav, site } from "@/lib/site";
+import { kholofelo, mainNav } from "@/lib/site";
 
 function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+  if (href === "/") return pathname === "/";
+  if (href === "/news") return pathname.startsWith("/news");
+  return pathname.startsWith(href);
 }
 
 export function Header() {
@@ -17,12 +19,7 @@ export function Header() {
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link href="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <span className="grid h-9 w-9 place-items-center rounded-md bg-brand text-sm font-bold text-white">
-            {site.shortName}
-          </span>
-          <span className="font-serif text-lg font-bold leading-tight text-brand-dark">
-            {site.name}
-          </span>
+          <span className="font-serif text-2xl font-bold leading-none text-hope-dark">{kholofelo.name}.</span>
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
@@ -33,7 +30,7 @@ export function Header() {
                   href={item.href}
                   className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                     isActive(pathname, item.href)
-                      ? "bg-brand/10 text-brand-dark"
+                      ? "bg-hope-dark text-white"
                       : "text-slate-700 hover:bg-slate-100"
                   }`}
                 >
@@ -67,7 +64,7 @@ export function Header() {
                   href={item.href}
                   onClick={() => setOpen(false)}
                   className={`block rounded-md px-3 py-3 text-base font-medium ${
-                    isActive(pathname, item.href) ? "bg-brand/10 text-brand-dark" : "text-slate-800"
+                    isActive(pathname, item.href) ? "bg-hope-dark text-white" : "text-slate-800"
                   }`}
                 >
                   {item.label}

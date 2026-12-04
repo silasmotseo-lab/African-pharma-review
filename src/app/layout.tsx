@@ -1,18 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { site } from "@/lib/site";
+import { kholofelo, site } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.name, template: `%s | ${site.name}` },
-  description: site.tagline,
-  openGraph: { siteName: site.name, type: "website" },
+  title: { default: `${kholofelo.name} · Find a clinical trial`, template: `%s | ${kholofelo.name}` },
+  description: `${kholofelo.tagline} Search clinical trials recruiting in South Africa, plus pharma news from ${site.name}.`,
+  openGraph: { siteName: kholofelo.name, type: "website" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b2e44",
+  themeColor: "#234a3b",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

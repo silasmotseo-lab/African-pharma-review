@@ -94,7 +94,7 @@ export function ConditionIcons({ label }: { label: string }) {
         {conditions.map((c) => (
           <li key={c.query} className="flex justify-center">
             <Link
-              href={`/kholofelo/find-a-trial?condition=${encodeURIComponent(c.query)}`}
+              href={`/find-a-trial?condition=${encodeURIComponent(c.query)}`}
               className="group flex flex-col items-center gap-2 rounded-2xl p-1 focus-visible:outline-2 focus-visible:outline-amber-200"
             >
               <span className="grid h-14 w-14 place-items-center rounded-full bg-white shadow-sm ring-1 ring-black/5 transition-transform group-hover:-translate-y-0.5 motion-reduce:transition-none" style={{ color: c.color }}>

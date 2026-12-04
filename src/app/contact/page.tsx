@@ -5,9 +5,9 @@ import { kholofelo, site } from "@/lib/site";
 export const metadata: Metadata = { title: "Contact" };
 
 const cards = [
+  { title: "Clinical trials", text: `Trial sponsors and research sites who want to work with ${kholofelo.name} on recruitment.`, email: kholofelo.email },
   { title: "News and editorial", text: "Story ideas, press releases and corrections.", email: site.email },
   { title: "Advertising", text: "Book an advert or ask for our rates.", email: site.adsEmail },
-  { title: "Clinical trials", text: `Trial sponsors and research sites who want to work with ${kholofelo.name} on recruitment.`, email: kholofelo.email },
 ];
 
 export default function ContactPage() {
