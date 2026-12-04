@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #0e6e8c;
+  --color-brand-dark: #0b2e44;
+  --color-hope: #b8623f; /* terracotta, from the client's AfricaTrialUs site */
+  --color-hope-dark: #234a3b; /* forest green */
+  --color-hope-light: #f7f3ea; /* warm cream */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+body {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.prose-article > p,
+.prose-article > div > p {
+  margin: 0 0 1.1rem;
+  line-height: 1.75;
+  font-size: 1.0625rem;
+}
+.prose-article h2 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin: 1.8rem 0 0.75rem;
+}
