@@ -4,14 +4,14 @@ import { categories } from "@/content/categories";
 
 export function Footer() {
   return (
-    <footer className="mt-auto bg-ink text-slate-300">
+    <footer className="mt-auto bg-brand-dark text-slate-200">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="font-serif text-lg font-bold text-white">{site.name}</p>
           <p className="mt-2 text-sm text-slate-300">{site.tagline}</p>
         </div>
         <div>
-          <p className="label text-emerald-500/80">{"// "}Pages</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-white">Pages</p>
           <ul className="mt-3 space-y-2 text-sm">
             {mainNav.map((item) => (
               <li key={item.href}>
@@ -23,7 +23,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="label text-emerald-500/80">{"// "}Topics</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-white">Topics</p>
           <ul className="mt-3 space-y-2 text-sm">
             {categories.map((c) => (
               <li key={c.slug}>
@@ -35,7 +35,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="label text-emerald-500/80">{"// "}Contact</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-white">Contact</p>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
               News and adverts:{" "}
@@ -57,14 +57,11 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-ink-line">
-        <div className="label mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-4 py-4 !text-[10px] !tracking-[0.2em] text-slate-500">
-          <span>© 2026 {site.name} · {kholofelo.name} technologies</span>
-          <span className="flex items-center gap-2 text-signal">
-            <span className="pulse-dot" aria-hidden="true" /> News desk active
-          </span>
-          <span>Not medical advice</span>
-        </div>
+      <div className="border-t border-white/10">
+        <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-slate-400">
+          © 2026 {site.name} and {kholofelo.name} technologies. All rights reserved. Information on this
+          site is not medical advice.
+        </p>
       </div>
     </footer>
   );

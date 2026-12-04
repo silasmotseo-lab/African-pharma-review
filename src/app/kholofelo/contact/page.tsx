@@ -6,8 +6,7 @@ export const metadata: Metadata = { title: "Contact" };
 export default function KholofeloContactPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <p className="label text-hope">{"// "}Contact</p>
-      <h1 className="mt-2 font-serif text-3xl font-bold sm:text-5xl">Contact {kholofelo.name}</h1>
+      <h1 className="font-serif text-3xl font-bold sm:text-4xl">Contact {kholofelo.name}</h1>
       <p className="mt-3 text-lg text-slate-700">
         Get in touch now so we can find the best solution to your recruitment challenges.
       </p>

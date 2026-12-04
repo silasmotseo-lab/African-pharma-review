@@ -8,13 +8,12 @@ export function NewsList({ title, articles, activeCategory }: { title: string; a
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
       <AdSlot slot="leaderboard" className="mb-8" />
-      <p className="label text-slate-500">{"// "}Archive directory</p>
-      <h1 className="cursor mt-2 font-serif text-3xl font-bold sm:text-5xl">{title}</h1>
+      <h1 className="font-serif text-3xl font-bold sm:text-4xl">{title}</h1>
 
       <nav aria-label="Topics" className="-mx-4 mt-4 overflow-x-auto px-4">
         <ul className="flex gap-2 whitespace-nowrap pb-2">
           <li>
-            <Link href="/news" className={`inline-block border px-3 py-2 font-mono text-xs uppercase tracking-[0.15em] ${!activeCategory ? "border-ink bg-ink text-emerald-300" : "border-slate-300 text-slate-700 hover:border-ink"}`}>
+            <Link href="/news" className={`inline-block rounded-full border px-4 py-2 text-sm ${!activeCategory ? "border-brand bg-brand text-white" : "border-slate-300 text-slate-700 hover:border-brand"}`}>
               All
             </Link>
           </li>
@@ -22,7 +21,7 @@ export function NewsList({ title, articles, activeCategory }: { title: string; a
             <li key={c.slug}>
               <Link
                 href={`/news/category/${c.slug}`}
-                className={`inline-block border px-3 py-2 font-mono text-xs uppercase tracking-[0.15em] ${activeCategory === c.slug ? "border-ink bg-ink text-emerald-300" : "border-slate-300 text-slate-700 hover:border-ink"}`}
+                className={`inline-block rounded-full border px-4 py-2 text-sm ${activeCategory === c.slug ? "border-brand bg-brand text-white" : "border-slate-300 text-slate-700 hover:border-brand"}`}
               >
                 {c.label}
               </Link>
@@ -42,7 +41,7 @@ export function NewsList({ title, articles, activeCategory }: { title: string; a
           <p className="text-slate-600">No stories in this topic yet.</p>
         )}
         <div>
-          <div className="lg:sticky lg:top-28">
+          <div className="lg:sticky lg:top-24">
             <AdSlot slot="sidebar" />
           </div>
         </div>

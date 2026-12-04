@@ -9,8 +9,7 @@ export const metadata: Metadata = { title: "Find a trial" };
 export default function FindATrialPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <p className="label text-hope">{"// "}Trial finder</p>
-      <h1 className="cursor mt-2 font-serif text-3xl font-bold sm:text-5xl">Find a clinical trial</h1>
+      <h1 className="font-serif text-3xl font-bold sm:text-4xl">Find a clinical trial</h1>
       <p className="mt-3 text-lg text-slate-700">Search for trials recruiting near you in South Africa.</p>
 
       <div aria-hidden="true" className="mt-8 rounded-xl border border-slate-200 p-4 opacity-60 sm:p-6">
@@ -29,9 +28,7 @@ export default function FindATrialPage() {
       </div>
 
       <div className="mt-6 rounded-xl bg-hope-light p-5">
-        <p className="label flex items-center gap-2 text-hope">
-          <span className="pulse-dot" aria-hidden="true" /> Status: being built
-        </p>
+        <p className="font-semibold text-hope">Coming soon</p>
         <p className="mt-1 text-slate-700">
           The trial search is being built. Until it&apos;s ready, email{" "}
           <a href={`mailto:${kholofelo.email}`} className="font-semibold underline">{kholofelo.email}</a> and we&apos;ll point

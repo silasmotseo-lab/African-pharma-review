@@ -14,8 +14,6 @@ export type Article = {
   author: string;
   date: string; // YYYY-MM-DD
   featured?: boolean;
-  // Optional rubber stamp on the article, e.g. "Exclusive" or "Breaking".
-  stamp?: string;
   // Optional picture in /public/images, e.g. "/images/my-photo.jpg"
   image?: string;
   // Each string is one paragraph. Start a line with "## " for a subheading.
@@ -32,7 +30,6 @@ export const articles: Article[] = [
     author: "APR Editorial Team",
     date: "2026-11-28",
     featured: true,
-    stamp: "Sample",
     body: [
       "This is a sample article used to show how a news story looks on the new African Pharma Review website. The real articles will replace it before launch.",
       "## Why it matters",
@@ -109,12 +106,6 @@ export function getArticle(slug: string) {
 
 export function getArticlesByCategory(category: string) {
   return getAllArticles().filter((a) => a.category === category);
-}
-
-// Short file number shown on cards, e.g. "APR-2611-28".
-export function fileNo(article: Article) {
-  const [y, m, d] = article.date.split("-");
-  return `APR-${y.slice(2)}${m}-${d}`;
 }
 
 export function formatDate(date: string) {
