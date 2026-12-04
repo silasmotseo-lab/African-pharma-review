@@ -5,18 +5,26 @@ import { kholofelo } from "@/lib/site";
 export default function KholofeloHome() {
   return (
     <>
-      <section className="bg-gradient-to-b from-hope-light to-white">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-20">
-          <p className="font-serif text-xl text-hope-dark sm:text-2xl">Dumela · Sawubona · Molo</p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-bold leading-tight text-slate-900 sm:text-5xl">
-            Inspiring hope.
+      <section className="px-3 pt-3 sm:px-4 sm:pt-4">
+        <div className="mx-auto max-w-6xl rounded-3xl bg-hope-dark px-5 py-12 text-white sm:px-10 sm:py-16">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-200">Dumela · Sawubona · Molo</p>
+          <h1 className="mt-4 max-w-3xl font-serif text-4xl font-bold leading-tight sm:text-6xl">
+            Find health trials in your country.
           </h1>
-          <p className="mt-3 max-w-2xl text-lg text-slate-700 sm:text-xl">{kholofelo.tagline}</p>
+          <p className="mt-4 max-w-2xl text-lg text-white/85 sm:text-xl">
+            Inspiring hope. {kholofelo.tagline} Search by condition, choose where you live, and explore research that is
+            recruiting now.
+          </p>
+          <ul className="mt-6 flex flex-wrap gap-2 text-sm font-semibold">
+            <li className="rounded-full border border-white/30 px-4 py-2">Recruiting now</li>
+            <li className="rounded-full border border-white/30 px-4 py-2">Free to use</li>
+            <li className="rounded-full border border-white/30 px-4 py-2">No sign-up needed</li>
+          </ul>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/kholofelo/find-a-trial" className="inline-flex min-h-12 items-center justify-center rounded-md bg-hope px-6 py-3 text-lg font-semibold text-slate-900 hover:brightness-95">
-              Find your trial
+            <Link href="/kholofelo/find-a-trial" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-hope px-6 py-3 text-lg font-semibold text-white hover:brightness-110">
+              Search trials →
             </Link>
-            <Link href="/kholofelo/how-it-works" className="inline-flex min-h-12 items-center justify-center rounded-md border border-slate-300 bg-white px-6 py-3 text-lg font-semibold text-slate-800 hover:border-hope">
+            <Link href="/kholofelo/how-it-works" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/40 px-6 py-3 text-lg font-semibold text-white hover:bg-white/10">
               How it works
             </Link>
           </div>
@@ -26,7 +34,7 @@ export default function KholofeloHome() {
       <section className="mx-auto max-w-6xl px-4 py-12">
         <div className="grid gap-8 md:grid-cols-2 md:items-center">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-hope-dark">About {kholofelo.name}</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-hope">About {kholofelo.name}</p>
             <h2 className="mt-1 font-serif text-3xl font-bold">Where hope meets medical discovery.</h2>
           </div>
           <div className="space-y-3 text-slate-700">
@@ -39,13 +47,13 @@ export default function KholofeloHome() {
         </div>
       </section>
 
-      <section className="bg-slate-50">
+      <section className="bg-hope-light">
         <div className="mx-auto max-w-6xl px-4 py-12">
           <h2 className="font-serif text-3xl font-bold">How it works</h2>
           <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
-              <li key={s.title} className="rounded-xl bg-white p-5 shadow-sm">
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-hope font-bold text-slate-900">{i + 1}</span>
+              <li key={s.title} className="rounded-2xl border border-slate-200 bg-white p-5">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-hope/15 font-bold text-hope">{i + 1}</span>
                 <p className="mt-3 text-lg font-semibold">{s.title}</p>
                 <p className="mt-1 text-sm text-slate-600">{s.text}</p>
               </li>

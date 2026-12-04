@@ -34,7 +34,7 @@ export default function HomePage() {
             <h2 className="mt-1 font-serif text-2xl font-bold text-slate-900 sm:text-3xl">Looking for a clinical trial?</h2>
             <p className="mt-2 max-w-2xl text-slate-700">{kholofelo.tagline} Search for studies that are recruiting near you in South Africa.</p>
           </div>
-          <Link href="/kholofelo" className="inline-flex min-h-11 items-center justify-center rounded-md bg-hope px-5 py-3 font-semibold text-slate-900 hover:brightness-95">
+          <Link href="/kholofelo" className="inline-flex min-h-11 items-center justify-center rounded-md bg-hope text-white px-5 py-3 font-semibold hover:brightness-110">
             Find your trial
           </Link>
         </div>

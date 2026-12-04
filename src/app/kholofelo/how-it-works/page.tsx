@@ -18,7 +18,7 @@ export default function HowItWorksPage() {
       <ol className="mt-8 space-y-6">
         {steps.map((s, i) => (
           <li key={s.title} className="flex gap-4">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-hope font-bold text-slate-900">{i + 1}</span>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-hope/15 font-bold text-hope">{i + 1}</span>
             <div>
               <h2 className="text-xl font-semibold">{s.title}</h2>
               <p className="mt-1 text-slate-700">{s.text}</p>
@@ -38,7 +38,7 @@ export default function HowItWorksPage() {
           </details>
         ))}
       </div>
-      <Link href="/kholofelo/find-a-trial" className="mt-8 inline-flex min-h-12 items-center rounded-md bg-hope px-6 py-3 font-semibold text-slate-900 hover:brightness-95">
+      <Link href="/kholofelo/find-a-trial" className="mt-8 inline-flex min-h-12 items-center rounded-md bg-hope text-white px-6 py-3 font-semibold hover:brightness-110">
         Find your trial
       </Link>
     </div>

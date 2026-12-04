@@ -14,15 +14,21 @@ export default function FindATrialPage() {
 
       <div aria-hidden="true" className="mt-8 rounded-xl border border-slate-200 p-4 opacity-60 sm:p-6">
         <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
-          <div className="h-12 rounded-md border border-slate-300 bg-slate-50 px-3 py-3 text-slate-400">Condition, e.g. diabetes</div>
+          <div className="h-12 truncate rounded-md border border-slate-300 bg-slate-50 px-3 py-3 text-slate-400">e.g. malaria, diabetes, HIV, tuberculosis</div>
           <div className="h-12 rounded-md border border-slate-300 bg-slate-50 px-3 py-3 text-slate-400">Town or city</div>
-          <div className="h-12 rounded-md bg-hope/60 px-6 py-3 text-center font-semibold text-slate-700">Search</div>
+          <div className="h-12 rounded-md bg-hope/70 px-6 py-3 text-center font-semibold text-white">Search</div>
+        </div>
+        <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-slate-500">Popular:</span>
+          {["Malaria", "HIV/AIDS", "Tuberculosis", "Diabetes"].map((c) => (
+            <span key={c} className="rounded-full bg-hope-dark/10 px-3 py-1 font-semibold text-hope-dark">{c}</span>
+          ))}
         </div>
         <div className="mt-4 grid aspect-[4/3] place-items-center rounded-md bg-slate-100 text-slate-400 sm:aspect-[16/9]">Map of trial sites</div>
       </div>
 
       <div className="mt-6 rounded-xl bg-hope-light p-5">
-        <p className="font-semibold text-hope-dark">Coming soon</p>
+        <p className="font-semibold text-hope">Coming soon</p>
         <p className="mt-1 text-slate-700">
           The trial search is being built. Until it&apos;s ready, email{" "}
           <a href={`mailto:${kholofelo.email}`} className="font-semibold underline">{kholofelo.email}</a> and we&apos;ll point

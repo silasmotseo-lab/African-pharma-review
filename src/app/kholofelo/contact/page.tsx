@@ -10,7 +10,7 @@ export default function KholofeloContactPage() {
       <p className="mt-3 text-lg text-slate-700">
         Get in touch now so we can find the best solution to your recruitment challenges.
       </p>
-      <a href={`mailto:${kholofelo.email}`} className="mt-6 inline-flex min-h-12 items-center rounded-md bg-hope px-6 py-3 font-semibold text-slate-900 hover:brightness-95">
+      <a href={`mailto:${kholofelo.email}`} className="mt-6 inline-flex min-h-12 items-center rounded-md bg-hope text-white px-6 py-3 font-semibold hover:brightness-110">
         {kholofelo.email}
       </a>
       <p className="mt-4">
