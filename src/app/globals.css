@@ -12,7 +12,7 @@
   --font-mono: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Small mono label, a nod to Silas's Icarus site */
+/* Small mono label */
 .label {
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -48,50 +48,6 @@
   50% { opacity: 0.25; }
 }
 
-/* Floating game-style "pickup" icons */
-.pickup {
-  position: relative;
-  display: grid;
-  place-items: center;
-  padding-bottom: 10px;
-  animation: bob 3.2s ease-in-out infinite;
-}
-.pickup-badge {
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  border-radius: 9999px;
-  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #fdf6e8 55%, #efe1c4 100%);
-  border: 3px solid #fff;
-  box-shadow: 0 0 0 3px rgba(255, 214, 140, 0.55), 0 0 18px rgba(255, 214, 140, 0.45);
-  transition: transform 0.15s ease;
-}
-.group:hover .pickup-badge,
-.group:focus-visible .pickup-badge {
-  transform: scale(1.08) rotate(-4deg);
-}
-.pickup-shadow {
-  position: absolute;
-  bottom: 0;
-  width: 34px;
-  height: 6px;
-  border-radius: 9999px;
-  background: rgba(0, 0, 0, 0.35);
-  filter: blur(2px);
-  animation: shadow 3.2s ease-in-out infinite;
-  animation-delay: inherit;
-}
-.pickup > .pickup-shadow { animation-delay: inherit; }
-@keyframes bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
-}
-@keyframes shadow {
-  0%, 100% { transform: scaleX(1); opacity: 0.55; }
-  50% { transform: scaleX(0.7); opacity: 0.3; }
-}
-
 /* Slowly drifting diamond lattice behind heroes (until a video loop is added) */
 .hero-pattern {
   background-image:
@@ -105,17 +61,8 @@
   to { transform: translate3d(36px, 36px, 0); }
 }
 
-/* Easter egg toast */
-.cheat-toast {
-  animation: cheat 0.35s ease-out both;
-}
-@keyframes cheat {
-  from { opacity: 0; transform: translateY(12px) scale(0.96); }
-  to { opacity: 1; transform: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .pulse-dot, .pickup, .pickup-shadow, .hero-pattern, .cheat-toast { animation: none; }
+  .pulse-dot, .hero-pattern { animation: none; }
 }
 
 body {

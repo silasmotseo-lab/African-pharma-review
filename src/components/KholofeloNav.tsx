@@ -20,7 +20,6 @@ export function KholofeloNav() {
         <Link
           href="/kholofelo"
           className="font-serif text-xl font-bold text-hope-dark"
-          onClick={() => window.dispatchEvent(new Event("kholofelo:logo-tap"))}
         >
           {kholofelo.name}.
         </Link>

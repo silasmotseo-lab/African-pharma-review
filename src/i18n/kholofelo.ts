@@ -13,7 +13,7 @@ const en = {
   chips: { recruiting: "Recruiting now", free: "Free to use", noSignup: "No sign-up needed" },
   searchCta: "Search trials →",
   howCta: "How it works",
-  iconsLabel: "Tap a condition to search",
+  iconsLabel: "Search by condition",
   aboutEyebrow: "About kholofelo",
   aboutTitle: "Where hope meets medical discovery.",
   aboutText: [

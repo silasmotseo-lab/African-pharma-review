@@ -1,8 +1,7 @@
 import Link from "next/link";
 
-// Floating "pickup" icons over the kholofelo hero. Each one is a shortcut:
-// tapping it searches for that condition. The gentle bob turns off for people
-// who have "reduce motion" set on their device.
+// Condition shortcuts on the kholofelo hero: tapping one searches for that
+// condition.
 
 type Condition = { name: string; query: string; color: string; glyph: React.ReactNode };
 
@@ -92,21 +91,18 @@ export function ConditionIcons({ label }: { label: string }) {
     <div>
       <p className="label mb-3 text-amber-200">{label}</p>
       <ul className="grid grid-cols-3 gap-x-2 gap-y-4 sm:gap-x-4">
-        {conditions.map((c, i) => (
+        {conditions.map((c) => (
           <li key={c.query} className="flex justify-center">
             <Link
               href={`/kholofelo/find-a-trial?condition=${encodeURIComponent(c.query)}`}
               className="group flex flex-col items-center gap-2 rounded-2xl p-1 focus-visible:outline-2 focus-visible:outline-amber-200"
             >
-              <span className="pickup" style={{ animationDelay: `${i * -0.45}s` }}>
-                <span className="pickup-badge" style={{ color: c.color }}>
-                  <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
-                    {c.glyph}
-                  </svg>
-                </span>
-                <span className="pickup-shadow" aria-hidden="true" />
+              <span className="grid h-14 w-14 place-items-center rounded-full bg-white shadow-sm ring-1 ring-black/5 transition-transform group-hover:-translate-y-0.5 motion-reduce:transition-none" style={{ color: c.color }}>
+                <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+                  {c.glyph}
+                </svg>
               </span>
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/90 group-hover:text-amber-200">
+              <span className="text-center text-sm font-medium text-white/90 group-hover:text-white group-hover:underline">
                 {c.name}
               </span>
             </Link>

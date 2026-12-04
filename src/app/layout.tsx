@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { EasterEgg } from "@/components/EasterEgg";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -28,7 +27,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        <EasterEgg />
       </body>
     </html>
   );
