@@ -4,13 +4,24 @@ import type { Article } from "@/content/articles";
 import { formatDate } from "@/content/articles";
 import { getCategory } from "@/content/categories";
 
+const stampColors = {
+  Breaking: "text-red-700",
+  Exclusive: "text-amber-700",
+  Sponsored: "text-slate-600",
+} as const;
+
+export function Stamp({ stamp, className = "" }: { stamp?: Article["stamp"]; className?: string }) {
+  if (!stamp) return null;
+  return <span className={`stamp ${stampColors[stamp]} ${className}`}>{stamp}</span>;
+}
+
 export function CategoryTag({ slug }: { slug: string }) {
   const cat = getCategory(slug);
   if (!cat) return null;
   return (
     <Link
       href={`/news/category/${cat.slug}`}
-      className="relative z-10 text-xs font-semibold uppercase tracking-wide text-brand hover:underline"
+      className="label relative z-10 text-brand hover:underline"
     >
       {cat.label}
     </Link>
@@ -26,6 +37,7 @@ export function ArticleImage({ article, priority = false }: { article: Article; 
       ) : (
         <span className="absolute bottom-2 left-3 font-serif text-2xl font-bold text-white/30">{cat?.label}</span>
       )}
+      <Stamp stamp={article.stamp} className="absolute right-3 top-3" />
     </div>
   );
 }
@@ -42,8 +54,9 @@ export function ArticleCard({ article, large = false }: { article: Article; larg
           </Link>
         </h3>
         <p className={`text-slate-600 ${large ? "text-base" : "text-sm"}`}>{article.excerpt}</p>
-        <p className="text-xs text-slate-500">
+        <p className="label !text-[0.65rem] text-slate-500">
           <time dateTime={article.date}>{formatDate(article.date)}</time>
+          {article.stamp === "Sponsored" && <> · Paid partnership</>}
         </p>
       </div>
     </article>

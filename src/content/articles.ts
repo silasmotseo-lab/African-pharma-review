@@ -14,6 +14,9 @@ export type Article = {
   author: string;
   date: string; // YYYY-MM-DD
   featured?: boolean;
+  // Optional stamp. "Sponsored" must be used for any paid-for story, so
+  // readers can tell adverts from news.
+  stamp?: "Breaking" | "Exclusive" | "Sponsored";
   // Optional picture in /public/images, e.g. "/images/my-photo.jpg"
   image?: string;
   // Each string is one paragraph. Start a line with "## " for a subheading.
@@ -30,6 +33,7 @@ export const articles: Article[] = [
     author: "APR Editorial Team",
     date: "2026-11-28",
     featured: true,
+    stamp: "Exclusive",
     body: [
       "This is a sample article used to show how a news story looks on the new African Pharma Review website. The real articles will replace it before launch.",
       "## Why it matters",
@@ -43,6 +47,7 @@ export const articles: Article[] = [
     excerpt:
       "Placeholder story. A look at how shared review processes could shorten the time it takes for new medicines to reach patients.",
     category: "regulatory",
+    stamp: "Breaking",
     author: "APR Editorial Team",
     date: "2026-11-21",
     body: [
@@ -67,10 +72,11 @@ export const articles: Article[] = [
   {
     slug: "sample-cold-chain-logistics",
     title: "Sample: Fixing the last mile of the cold chain",
+    stamp: "Sponsored",
     excerpt:
       "Placeholder story. Distributors share how they keep vaccines and biologics at the right temperature in hard-to-reach areas.",
     category: "industry",
-    author: "APR Editorial Team",
+    author: "Sample Partner Ltd (sponsored)",
     date: "2026-11-07",
     body: ["This is a sample article. Replace it with real content."],
   },

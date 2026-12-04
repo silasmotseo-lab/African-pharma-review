@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource/share-tech-mono/latin-400.css";
 
 @theme {
   --color-brand: #0e6e8c;
@@ -8,6 +9,113 @@
   --color-hope-light: #f7f3ea; /* warm cream */
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Small mono label, a nod to Silas's Icarus site */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Rubber stamp on news stories: Breaking / Exclusive / Sponsored */
+.stamp {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 2px solid currentColor;
+  padding: 0.1rem 0.45rem;
+  transform: rotate(-2deg);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* "Live" pulse dot */
+.pulse-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: currentColor;
+  box-shadow: 0 0 0 0 currentColor;
+  animation: pulse 2s ease infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* Floating game-style "pickup" icons */
+.pickup {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-bottom: 10px;
+  animation: bob 3.2s ease-in-out infinite;
+}
+.pickup-badge {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #fdf6e8 55%, #efe1c4 100%);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 3px rgba(255, 214, 140, 0.55), 0 0 18px rgba(255, 214, 140, 0.45);
+  transition: transform 0.15s ease;
+}
+.group:hover .pickup-badge,
+.group:focus-visible .pickup-badge {
+  transform: scale(1.08) rotate(-4deg);
+}
+.pickup-shadow {
+  position: absolute;
+  bottom: 0;
+  width: 34px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.35);
+  filter: blur(2px);
+  animation: shadow 3.2s ease-in-out infinite;
+  animation-delay: inherit;
+}
+.pickup > .pickup-shadow { animation-delay: inherit; }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.55; }
+  50% { transform: scaleX(0.7); opacity: 0.3; }
+}
+
+/* Slowly drifting diamond lattice behind heroes (until a video loop is added) */
+.hero-pattern {
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 36px 36px;
+  animation: drift 40s linear infinite;
+}
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(36px, 36px, 0); }
+}
+
+/* Easter egg toast */
+.cheat-toast {
+  animation: cheat 0.35s ease-out both;
+}
+@keyframes cheat {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot, .pickup, .pickup-shadow, .hero-pattern, .cheat-toast { animation: none; }
 }
 
 body {

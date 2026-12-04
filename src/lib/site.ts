@@ -28,10 +28,3 @@ export const mainNav = [
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
-
-export const kholofeloNav = [
-  { href: "/kholofelo", label: "Overview" },
-  { href: "/kholofelo/how-it-works", label: "How it works" },
-  { href: "/kholofelo/find-a-trial", label: "Find a trial" },
-  { href: "/kholofelo/contact", label: "Contact" },
-];

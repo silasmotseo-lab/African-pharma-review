@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
-import { ArticleCard, ArticleImage, CategoryTag } from "@/components/ArticleCard";
+import { ArticleCard, ArticleImage, CategoryTag, Stamp } from "@/components/ArticleCard";
 import { articles, formatDate, getAllArticles, getArticle } from "@/content/articles";
 
 export function generateStaticParams() {
@@ -38,9 +38,14 @@ export default async function ArticlePage(props: PageProps<"/news/[slug]">) {
       <AdSlot slot="leaderboard" className="mb-8" />
       <div className="grid gap-10 lg:grid-cols-[1fr_300px]">
         <article className="min-w-0">
-          <nav aria-label="Breadcrumb" className="mb-3 text-sm text-slate-500">
+          <nav aria-label="Breadcrumb" className="label mb-3 text-slate-500">
             <Link href="/news" className="hover:underline">News</Link> / <CategoryTag slug={article.category} />
           </nav>
+          {article.stamp === "Sponsored" && (
+            <p className="mb-3 rounded-md bg-slate-100 px-3 py-2 text-sm text-slate-700">
+              <Stamp stamp="Sponsored" className="mr-2" /> This story was paid for by {article.author.replace(" (sponsored)", "")}.
+            </p>
+          )}
           <h1 className="font-serif text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">{article.title}</h1>
           <p className="mt-3 text-lg text-slate-600">{article.excerpt}</p>
           <p className="mt-3 text-sm text-slate-500">
