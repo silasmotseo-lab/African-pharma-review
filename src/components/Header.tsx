@@ -15,9 +15,18 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div className="scanlines bg-ink text-[10px] text-emerald-300/80">
+        <div className="label mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-1.5 !text-[10px]">
+          <span className="text-emerald-500/70">APR // News desk</span>
+          <span className="hidden sm:inline">Johannesburg, ZA · Pharma · Research · Policy</span>
+          <span className="flex items-center gap-2 text-signal">
+            <span className="pulse-dot" aria-hidden="true" /> Live
+          </span>
+        </div>
+      </div>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link href="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <span className="grid h-9 w-9 place-items-center rounded-md bg-brand text-sm font-bold text-white">
+          <span className="grid h-9 w-9 place-items-center bg-ink font-mono text-sm text-emerald-300">
             {site.shortName}
           </span>
           <span className="font-serif text-lg font-bold leading-tight text-brand-dark">
@@ -31,9 +40,9 @@ export function Header() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                  className={`px-3 py-2 font-mono text-xs uppercase tracking-[0.15em] transition-colors ${
                     isActive(pathname, item.href)
-                      ? "bg-brand/10 text-brand-dark"
+                      ? "bg-ink text-emerald-300"
                       : "text-slate-700 hover:bg-slate-100"
                   }`}
                 >
@@ -66,10 +75,11 @@ export function Header() {
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`block rounded-md px-3 py-3 text-base font-medium ${
-                    isActive(pathname, item.href) ? "bg-brand/10 text-brand-dark" : "text-slate-800"
+                  className={`block border-b border-slate-100 px-3 py-3 font-mono text-sm uppercase tracking-[0.15em] ${
+                    isActive(pathname, item.href) ? "bg-ink text-emerald-300" : "text-slate-800"
                   }`}
                 >
+                  <span className="mr-2 text-slate-400">▸</span>
                   {item.label}
                 </Link>
               </li>

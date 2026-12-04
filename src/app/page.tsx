@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
-import { ArticleCard } from "@/components/ArticleCard";
+import { ArticleCard, NewsLog } from "@/components/ArticleCard";
+import { SectionLabel } from "@/components/PageIntro";
 import { getAllArticles } from "@/content/articles";
 import { kholofelo } from "@/lib/site";
 
@@ -15,45 +16,57 @@ export default function HomePage() {
     <div className="mx-auto max-w-6xl px-4 py-6">
       <AdSlot slot="leaderboard" className="mb-8" />
 
-      <section aria-labelledby="top-stories" className="grid gap-8 lg:grid-cols-3">
-        <h2 id="top-stories" className="sr-only">Top stories</h2>
-        <div className="lg:col-span-2">
-          <ArticleCard article={lead} large />
-        </div>
-        <div className="flex flex-col gap-8">
-          {secondary.map((a) => (
-            <ArticleCard key={a.slug} article={a} />
-          ))}
+      <section aria-labelledby="top-stories">
+        <SectionLabel>
+          <span id="top-stories">Top stories</span>
+        </SectionLabel>
+        <div className="grid gap-8 lg:grid-cols-3">
+          <div className="boot-in lg:col-span-2">
+            <ArticleCard article={lead} large />
+          </div>
+          <div className="boot-in boot-in-2 flex flex-col gap-8">
+            {secondary.map((a) => (
+              <ArticleCard key={a.slug} article={a} />
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="my-10 overflow-hidden rounded-xl bg-hope-light">
+      <section aria-labelledby="desk-log" className="mt-12">
+        <SectionLabel action={<Link href="/news" className="label text-brand hover:underline">All news ▸</Link>}>
+          <span id="desk-log">News desk log</span>
+        </SectionLabel>
+        <NewsLog articles={all} />
+      </section>
+
+      <section className="my-12 overflow-hidden rounded-2xl bg-hope-dark text-white">
         <div className="grid gap-4 p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-hope-dark">{kholofelo.name} · clinical trial finder</p>
-            <h2 className="mt-1 font-serif text-2xl font-bold text-slate-900 sm:text-3xl">Looking for a clinical trial?</h2>
-            <p className="mt-2 max-w-2xl text-slate-700">{kholofelo.tagline} Search for studies that are recruiting near you in South Africa.</p>
+            <p className="label flex items-center gap-2 text-amber-200">
+              <span className="pulse-dot" aria-hidden="true" /> {kholofelo.name} · Recruiting now
+            </p>
+            <h2 className="mt-2 font-serif text-2xl font-bold sm:text-3xl">Looking for a clinical trial?</h2>
+            <p className="mt-2 max-w-2xl text-white/85">{kholofelo.tagline} Search for studies recruiting near you.</p>
           </div>
-          <Link href="/kholofelo" className="inline-flex min-h-11 items-center justify-center rounded-md bg-hope text-white px-5 py-3 font-semibold hover:brightness-110">
-            Find your trial
+          <Link href="/kholofelo" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-hope px-5 py-3 font-semibold text-white hover:brightness-110">
+            Find your trial →
           </Link>
         </div>
       </section>
 
       <div className="grid gap-10 lg:grid-cols-[1fr_300px]">
         <section aria-labelledby="latest">
-          <div className="mb-4 flex items-baseline justify-between border-b-2 border-brand-dark pb-2">
-            <h2 id="latest" className="font-serif text-2xl font-bold">Latest news</h2>
-            <Link href="/news" className="text-sm font-semibold text-brand hover:underline">All news</Link>
-          </div>
+          <SectionLabel>
+            <span id="latest">Latest news</span>
+          </SectionLabel>
           <div className="grid gap-8 sm:grid-cols-2">
             {latest.map((a) => (
               <ArticleCard key={a.slug} article={a} />
             ))}
           </div>
         </section>
-        <div className="lg:pt-14">
-          <div className="lg:sticky lg:top-24">
+        <div className="lg:pt-10">
+          <div className="lg:sticky lg:top-28">
             <AdSlot slot="sidebar" />
           </div>
         </div>
